@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#386b83"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミュウのアメ記録"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3a8c8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ミュウのアメ記録"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ミュウのアメ記録</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#263238;background:#f4f7f8}
-*{box-sizing:border-box}body{margin:0}header{background:#386b83;color:white;padding:18px 16px}
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#573c4b;background:#fff5fa}
+*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(135deg,#f7b6d2,#e98ab8);color:#fff;padding:18px 16px}
 h1{font-size:21px;margin:0 0 5px}header p{margin:0;font-size:12px;opacity:.9}
 nav{display:flex;gap:6px;padding:10px;background:white;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0001}
-nav button,.btn{border:0;border-radius:10px;padding:10px 12px;background:#e7eef1;color:#294653;font-weight:650}
-nav button.active,.primary{background:#386b83;color:white}
+nav button,.btn{border:0;border-radius:10px;padding:10px 12px;background:#fbe4ef;color:#78445e;font-weight:650}
+nav button.active,.primary{background:#d95f9a;color:white}
 main{max-width:850px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:15px;margin:0 0 13px;box-shadow:0 2px 10px #1837440c}
 h2{font-size:17px;margin:0 0 12px}.muted{color:#71818a;font-size:12px}
 label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
@@ -17,15 +17,15 @@ input,select{width:100%;padding:11px;border:1px solid #d5dfe3;border-radius:10px
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 button{cursor:pointer}.pokemon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:340px;overflow:auto;margin-top:10px}
 .pokemon{border:1px solid #dce5e8;border-radius:12px;padding:8px 4px;background:#fff;text-align:center;font-size:12px}
-.pokemon.selected{border:2px solid #386b83;background:#edf6f9}
+.pokemon.selected{border:2px solid #df76a8;background:#fff0f7}
 .pokemon img{width:48px;height:48px;object-fit:contain;display:block;margin:0 auto 4px}
 .pokemon .fallback{font-size:28px;height:48px;display:grid;place-items:center}
 .statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat{background:#eef5f7;border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}
+.stat{background:#fff0f6;border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f1}
 td:last-child,th:last-child{text-align:right}.entry{display:flex;align-items:center;gap:9px}.entry img{width:34px;height:34px;object-fit:contain}
 .hidden{display:none!important}.barrow{display:grid;grid-template-columns:90px 1fr 42px;gap:8px;align-items:center;font-size:12px;margin:8px 0}
-.bar{height:12px;background:#e7eef1;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#5d9bb2;border-radius:20px}
+.bar{height:12px;background:#f8e2ec;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#e88ab5;border-radius:20px}
 footer{text-align:center;padding:18px;color:#77868c;font-size:11px}
 @media(max-width:520px){nav{overflow:auto}nav button{white-space:nowrap;font-size:12px}.row{grid-template-columns:1fr}.pokemon-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -40,10 +40,10 @@ footer{text-align:center;padding:18px;color:#77868c;font-size:11px}
 <div class="panel">
 <h2>アメを記録</h2>
 <label for="search">ポケモンを検索</label><input id="search" placeholder="名前で検索…">
-<p class="muted" id="pokemonCount"></p><p class="muted" id="pokemonCount"></p><div class="pokemon-grid" id="pokemonGrid"></div>
+<p class="muted" id="pokemonCount"></p><div class="pokemon-grid" id="pokemonGrid"></div>
 <div class="row">
 <div><label for="amount">アメの個数</label><select id="amount"><option value="1">1個</option><option value="4">4個</option></select></div>
-<div><label for="date">獲得日時</label><input id="date" type="datetime-local"></div>
+<div><label for="date">獲得日時</label><input id="date" type="datetime-local"><p class="muted">日付の集計は午前4:00に切り替わります。</p></div>
 </div>
 <div class="actions"><button class="btn primary" id="save">記録する</button><button class="btn" id="clearForm">入力をクリア</button></div>
 <p class="muted" id="selectedLabel">ポケモンを選択してください。</p>
@@ -55,7 +55,7 @@ footer{text-align:center;padding:18px;color:#77868c;font-size:11px}
 <div class="stat"><span class="muted">記録件数</span><b id="count">0</b></div>
 <div class="stat"><span class="muted">記録したポケモン</span><b id="species">0</b></div>
 <div class="stat"><span class="muted">平均 / 記録</span><b id="average">0</b></div></div></div>
-<div class="panel"><h2>期間別の獲得数</h2><div class="row"><div><label>集計単位</label><select id="period"><option value="day">日別（直近14日）</option><option value="week">週別（直近12週）</option><option value="month">月別（直近12か月）</option></select></div></div><div id="chart"></div></div>
+<div class="panel"><h2>期間別の獲得数</h2><p class="muted">日付は毎日午前4:00に切り替わります（午前0:00〜3:59は前日分）。</p><div class="row"><div><label>集計単位</label><select id="period"><option value="day">日別（直近14日）</option><option value="week">週別（直近12週）</option><option value="month">月別（直近12か月）</option></select></div></div><div id="chart"></div></div>
 </section>
 <section id="ranking" class="tab hidden"><div class="panel"><h2>ポケモン別ランキング</h2><div id="rankingList"></div></div></section>
 <section id="history" class="tab hidden">
@@ -66,22 +66,77 @@ footer{text-align:center;padding:18px;color:#77868c;font-size:11px}
 <script>
 /* ポケモン名データは後から全登場ポケモンへ拡張できます。 */
 const pokemonNames = ["フシギダネ", "フシギソウ", "フシギバナ", "ヒトカゲ", "リザード", "リザードン", "ゼニガメ", "カメール", "カメックス", "キャタピー", "トランセル", "バタフリー", "コラッタ", "ラッタ", "アーボ", "アーボック", "ピカチュウ", "ライチュウ", "サンド", "サンドパン", "ピッピ", "ピクシー", "ロコン", "キュウコン", "プリン", "プクリン", "ディグダ", "ダグトリオ", "ニャース", "ペルシアン", "コダック", "ゴルダック", "マンキー", "オコリザル", "ガーディ", "ウインディ", "マダツボミ", "ウツドン", "ウツボット", "イシツブテ", "ゴローン", "ゴローニャ", "ヤドン", "ヤドラン", "コイル", "レアコイル", "カモネギ", "ドードー", "ドードリオ", "ゴース", "ゴースト", "ゲンガー", "イワーク", "カラカラ", "ガラガラ", "ラッキー", "ガルーラ", "バリヤード", "カイロス", "メタモン", "イーブイ", "シャワーズ", "サンダース", "ブースター", "ミニリュウ", "ハクリュー", "カイリュー", "ミュウツー", "ミュウ", "チコリータ", "ベイリーフ", "メガニウム", "ヒノアラシ", "マグマラシ", "バクフーン", "ワニノコ", "アリゲイツ", "オーダイル", "ピチュー", "ピィ", "ププリン", "トゲピー", "トゲチック", "ネイティ", "ネイティオ", "メリープ", "モココ", "デンリュウ", "ウソッキー", "ウパー", "ヌオー", "エーフィ", "ブラッキー", "ヤミカラス", "ヤドキング", "ムウマ", "ソーナンス", "ハガネール", "ツボツボ", "ヘラクロス", "ニューラ", "デリバード", "デルビル", "ヘルガー", "ハピナス", "ライコウ", "エンテイ", "スイクン", "ヨーギラス", "サナギラス", "バンギラス", "キモリ", "ジュプトル", "ジュカイン", "アチャモ", "ワカシャモ", "バシャーモ", "ミズゴロウ", "ヌマクロー", "ラグラージ", "ラルトス", "キルリア", "サーナイト", "ナマケロ", "ヤルキモノ", "ケッキング", "ヤミラミ", "クチート", "ココドラ", "コドラ", "ボスゴドラ", "プラスル", "マイナン", "ゴクリン", "マルノーム", "ナックラー", "ビブラーバ", "フライゴン", "チルット", "チルタリス", "カゲボウズ", "ジュペッタ", "アブソル", "ソーナノ", "タマザラシ", "トドグラー", "トドゼルガ", "タツベイ", "コモルー", "ボーマンダ", "ラティアス", "ラティオス", "ナエトル", "ハヤシガメ", "ドダイトス", "ヒコザル", "モウカザル", "ゴウカザル", "ポッチャマ", "ポッタイシ", "エンペルト", "コリンク", "ルクシオ", "レントラー", "フワンテ", "フワライド", "ムウマージ", "ドンカラス", "ウソハチ", "マネネ", "ピンプク", "ミカルゲ", "リオル", "ルカリオ", "グレッグル", "ドクロッグ", "ユキカブリ", "ユキノオー", "マニューラ", "ジバコイル", "トゲキッス", "リーフィア", "グレイシア", "エルレイド", "クレセリア", "ダークライ", "ムンナ", "ムシャーナ", "モンメン", "エルフーン", "イシズマイ", "イワパレス", "タマゲタケ", "モロバレル", "ワシボン", "ウォーグル", "チゴラス", "ガチゴラス", "ニンフィア", "ルチャブル", "デデンネ", "バケッチャ", "パンプジン", "オンバット", "オンバーン", "アゴジムシ", "デンヂムシ", "クワガノン", "アブリー", "アブリボン", "ヌイコグマ", "キテルグマ", "キュワワー", "トゲデマル", "ミミッキュ", "ジジーロン", "ウッウ", "エレズン", "ストリンダー", "ニャオハ", "ニャローテ", "マスカーニャ", "ホゲータ", "アチゲータ", "ラウドボーン", "クワッス", "ウェルカモ", "ウェーニバル", "パモ", "パモット", "パーモット", "カヌチャン", "ナカヌチャン", "デカヌチャン", "アルクジラ", "ハルクジラ", "ドオー"];
+// 追加登場ポケモン。2026年12月21日登場予定のユキハミ・モスノウも先行して選択可能。
+const extraPokemonNames = ["ユキハミ", "モスノウ"];
+pokemonNames.push(...extraPokemonNames.filter(n=>!pokemonNames.includes(n)));
 let records = JSON.parse(localStorage.getItem("mewCandyRecords")||"[]"), selected = "";
 const aliases = {"ロコン（アローラ）": "ロコン", "ロコン(アローラ)": "ロコン", "ロコン（アローラのすがた）": "ロコン", "ロコン(アローラのすがた)": "ロコン", "キュウコン（アローラ）": "キュウコン", "キュウコン(アローラ)": "キュウコン", "キュウコン（アローラのすがた）": "キュウコン", "キュウコン(アローラのすがた)": "キュウコン", "ガーディ（ヒスイ）": "ガーディ", "ガーディ(ヒスイ)": "ガーディ", "ガーディ（ヒスイのすがた）": "ガーディ", "ガーディ(ヒスイのすがた)": "ガーディ", "ウインディ（ヒスイ）": "ウインディ", "ウインディ(ヒスイ)": "ウインディ", "ウインディ（ヒスイのすがた）": "ウインディ", "ウインディ(ヒスイのすがた)": "ウインディ", "ウパー（パルデア）": "ウパー", "ウパー(パルデア)": "ウパー", "ウパー（パルデアのすがた）": "ウパー", "ウパー(パルデアのすがた)": "ウパー", "ストリンダー(ハイなすがた)": "ストリンダー", "ストリンダー(ローなすがた)": "ストリンダー"};
-records=records.map(r=>({...r,name:aliases[r.name]||r.name}));
+// フォルム・衣装違いは同じアメ系統に統合。
+Object.assign(aliases,{"ヒスイガーディ":"ガーディ","ヒスイウインディ":"ガーディ","ガーディ（ヒスイ）":"ガーディ","ウインディ（ヒスイ）":"ガーディ","ガラルニャース":"ニャース","アローラサンド":"サンド","アローラサンドパン":"サンド","パルデアウパー":"ウパー","ホリデーリオル":"リオル","ユキハミ":"ユキハミ","モスノウ":"ユキハミ"});
+const evolutionGroups = [
+["ピチュー","ピカチュウ","ライチュウ"],["ピィ","ピッピ","ピクシー"],["ププリン","プリン","プクリン"],
+["トゲピー","トゲチック","トゲキッス"],["ピンプク","ラッキー","ハピナス"],["ウソハチ","ウソッキー"],
+["ソーナノ","ソーナンス"],["マネネ","バリヤード"],["フシギダネ","フシギソウ","フシギバナ"],
+["ヒトカゲ","リザード","リザードン"],["ゼニガメ","カメール","カメックス"],["キャタピー","トランセル","バタフリー"],
+["コラッタ","ラッタ"],["アーボ","アーボック"],["サンド","サンドパン"],["ロコン","キュウコン"],
+["ディグダ","ダグトリオ"],["ニャース","ペルシアン"],["コダック","ゴルダック"],["マンキー","オコリザル"],
+["ガーディ","ウインディ"],["マダツボミ","ウツドン","ウツボット"],["イシツブテ","ゴローン","ゴローニャ"],
+["ヤドン","ヤドラン","ヤドキング"],["コイル","レアコイル","ジバコイル"],["ドードー","ドードリオ"],
+["ゴース","ゴースト","ゲンガー"],["イワーク","ハガネール"],["カラカラ","ガラガラ"],
+["タッツー","シードラ","キングドラ"],["ケーシィ","ユンゲラー","フーディン"],["ワンリキー","ゴーリキー","カイリキー"],
+["イーブイ","シャワーズ"],["イーブイ","サンダース"],["イーブイ","ブースター"],["イーブイ","エーフィ"],["イーブイ","ブラッキー"],["イーブイ","リーフィア"],["イーブイ","グレイシア"],["イーブイ","ニンフィア"],
+["ミニリュウ","ハクリュー","カイリュー"],["チコリータ","ベイリーフ","メガニウム"],["ヒノアラシ","マグマラシ","バクフーン"],["ワニノコ","アリゲイツ","オーダイル"],
+["メリープ","モココ","デンリュウ"],["ネイティ","ネイティオ"],["ウパー","ヌオー"],["ウパー","ドオー"],["ヤミカラス","ドンカラス"],["ムウマ","ムウマージ"],
+["ニューラ","マニューラ"],["デルビル","ヘルガー"],["ヨーギラス","サナギラス","バンギラス"],
+["キモリ","ジュプトル","ジュカイン"],["アチャモ","ワカシャモ","バシャーモ"],["ミズゴロウ","ヌマクロー","ラグラージ"],
+["ラルトス","キルリア","サーナイト"],["ラルトス","キルリア","エルレイド"],["ナマケロ","ヤルキモノ","ケッキング"],
+["ココドラ","コドラ","ボスゴドラ"],["ゴクリン","マルノーム"],["ナックラー","ビブラーバ","フライゴン"],
+["チルット","チルタリス"],["カゲボウズ","ジュペッタ"],["タマザラシ","トドグラー","トドゼルガ"],["タツベイ","コモルー","ボーマンダ"],
+["ナエトル","ハヤシガメ","ドダイトス"],["ヒコザル","モウカザル","ゴウカザル"],["ポッチャマ","ポッタイシ","エンペルト"],
+["コリンク","ルクシオ","レントラー"],["フワンテ","フワライド"],["ウソハチ","ウソッキー"],["リオル","ルカリオ"],
+["グレッグル","ドクロッグ"],["ユキカブリ","ユキノオー"],["ムンナ","ムシャーナ"],["モンメン","エルフーン"],
+["イシズマイ","イワパレス"],["タマゲタケ","モロバレル"],["ワシボン","ウォーグル"],["チゴラス","ガチゴラス"],
+["バケッチャ","パンプジン"],["オンバット","オンバーン"],["アゴジムシ","デンヂムシ","クワガノン"],["アブリー","アブリボン"],
+["ヌイコグマ","キテルグマ"],["エレズン","ストリンダー"],["ニャオハ","ニャローテ","マスカーニャ"],["ホゲータ","アチゲータ","ラウドボーン"],
+["クワッス","ウェルカモ","ウェーニバル"],["パモ","パモット","パーモット"],["カヌチャン","ナカヌチャン","デカヌチャン"],
+["アルクジラ","ハルクジラ"],["ヒスイガーディ","ヒスイウインディ"],["ユキハミ","モスノウ"],
+["フワンテ","フワライド"],["シュシュプ","フレフワン"],["カブルモ","シュバルゴ"],["チョボマキ","アギルダー"],
+["コフキムシ","コフーライ","ビビヨン"],["フラベベ","フラエッテ","フラージェス"],["ヤンチャム","ゴロンダ"],
+["アマカジ","アママイコ","アマージョ"],["ネマシュ","マシェード"],["ヤトウモリ","エンニュート"],
+["コソクムシ","グソクムシャ"],["スナバァ","シロデスナ"],["ヤバチャ","ポットデス"],["ミブリム","テブリム","ブリムオン"],
+["サルノリ","バチンキー","ゴリランダー"],["ヒバニー","ラビフット","エースバーン"],["メッソン","ジメレオン","インテレオン"],
+["ワンパチ","パルスワン"],["ホシガリス","ヨクバリス"],["サッチムシ","レドームシ","イオルブ"],
+["タンドン","トロッゴン","セキタンザン"],["カムカメ","カジリガメ"],["ドラメシヤ","ドロンチ","ドラパルト"],
+["カジッチュ","アップリュー"],["カジッチュ","タルップル"],["サシカマス","カマスジョー"],
+["フカマル","ガバイト","ガブリアス"],["アマルス","アマルルガ"],["カブルモ","シュバルゴ"],["チョボマキ","アギルダー"],
+["コフキムシ","コフーライ","ビビヨン"],["フラベベ","フラエッテ","フラージェス"],["ヤンチャム","ゴロンダ"],
+["マーイーカ","カラマネロ"],["アマカジ","アママイコ","アマージョ"],["ネマシュ","マシェード"],
+["ヤトウモリ","エンニュート"],["コソクムシ","グソクムシャ"],["スナバァ","シロデスナ"],
+["ヤバチャ","ポットデス"],["ミブリム","テブリム","ブリムオン"],["ホシガリス","ヨクバリス"],
+["サッチムシ","レドームシ","イオルブ"],["タンドン","トロッゴン","セキタンザン"],
+["カムカメ","カジリガメ"],["ドラメシヤ","ドロンチ","ドラパルト"],
+["カジッチュ","アップリュー"],["カジッチュ","タルップル"],["サルノリ","バチンキー","ゴリランダー"],
+["ヒバニー","ラビフット","エースバーン"],["メッソン","ジメレオン","インテレオン"],["ワンパチ","パルスワン"],
+["ニャオハ","ニャローテ","マスカーニャ"],["ホゲータ","アチゲータ","ラウドボーン"],["クワッス","ウェルカモ","ウェーニバル"],
+["パモ","パモット","パーモット"],["カヌチャン","ナカヌチャン","デカヌチャン"],["アルクジラ","ハルクジラ"]
+];
+const candyRoot={}; for(const group of evolutionGroups){const root=group[0]; for(const name of group)candyRoot[name]=root;}
+function canonicalName(name){name=aliases[name]||name;return candyRoot[name]||name;}
+records=records.map(r=>({...r,name:canonicalName(r.name)}));
 const $=id=>document.getElementById(id);
 const saveStore=()=>localStorage.setItem("mewCandyRecords",JSON.stringify(records));
 const slug=s=>s;
 function iconFor(name){return "";} // 個人利用向けの代替アイコンを表示
+function normalizeSearch(v){return String(v||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/[\s　]/g,"");}
 function renderGrid(){
- const q=$("search").value.trim().toLowerCase();
- const found=pokemonNames.filter(n=>n.toLowerCase().includes(q));
+ const q=normalizeSearch($("search").value);
+ const found=pokemonNames.filter(n=>normalizeSearch(n).includes(q));
  $("pokemonCount").textContent=`${found.length}種類を表示（フォルム違いは同じアメとして統合）`;
  $("pokemonGrid").innerHTML=found.map(n=>`<button class="pokemon ${selected===n?'selected':''}" data-name="${n}"><div class="fallback">${n.slice(0,2)}</div>${n}</button>`).join("");
- document.querySelectorAll(".pokemon").forEach(b=>b.onclick=()=>{selected=b.dataset.name;renderGrid();$("selectedLabel").textContent="選択中："+selected;});
+ document.querySelectorAll(".pokemon").forEach(b=>b.onclick=()=>{selected=b.dataset.name;renderGrid();$("selectedLabel").textContent="選択中："+selected+(canonicalName(selected)!==selected?"（集計先："+canonicalName(selected)+"）":"");});
 }
 function fmt(d){return new Date(d).toLocaleString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});}
-function aggregate(){let m={};records.forEach(r=>m[r.name]=(m[r.name]||0)+r.amount);return m;}
+function aggregate(){let m={};records.forEach(r=>{const n=canonicalName(r.name);m[n]=(m[n]||0)+r.amount;});return m;}
 function render(){
  $("total").textContent=records.reduce((s,r)=>s+r.amount,0).toLocaleString();
  $("count").textContent=records.length.toLocaleString();
@@ -93,31 +148,35 @@ function render(){
 }
 function renderHistory(){
  let q=$("filterName").value.trim(), start=$("filterDate").value;
- let rows=records.map((r,i)=>({...r,i})).filter(r=>(!q||r.name.includes(q))&&(!start||r.date.slice(0,10)>=start)).sort((a,b)=>b.date.localeCompare(a.date));
- $("historyRows").innerHTML=rows.map(r=>`<tr><td><div class="entry"><div><b>${r.name}</b><div class="muted">${fmt(r.date)}</div></div></div></td><td>${r.amount}</td><td><button class="btn" onclick="editRecord(${r.i})">編集</button> <button class="btn" onclick="deleteRecord(${r.i})">削除</button></td></tr>`).join("")||'<tr><td colspan="3" class="muted">記録がありません。</td></tr>';
+ let rows=records.map((r,i)=>({...r,i})).filter(r=>(!q||normalizeSearch(r.name).includes(normalizeSearch(q)))&&(!start||localDayKey(new Date(r.date))>=start)).sort((a,b)=>b.date.localeCompare(a.date));
+ $("historyRows").innerHTML=rows.map(r=>`<tr><td><div class="entry"><div><b>${canonicalName(r.name)}</b><div class="muted">${fmt(r.date)}</div></div></div></td><td>${r.amount}</td><td><button class="btn" onclick="editRecord(${r.i})">編集</button> <button class="btn" onclick="deleteRecord(${r.i})">削除</button></td></tr>`).join("")||'<tr><td colspan="3" class="muted">記録がありません。</td></tr>';
 }
-window.editRecord=i=>{let r=records[i],n=prompt("ポケモン名",r.name);if(n===null)return;let a=Number(prompt("アメの個数（1または4）",r.amount));if(!n.trim()||![1,4].includes(a))return alert("アメの個数は1個または4個にしてください。");let d=prompt("日時（例：2026-12-13T13:00）",r.date.slice(0,16));if(d===null)return;records[i]={name:n.trim(),amount:a,date:new Date(d).toISOString()};saveStore();render();};
+window.editRecord=i=>{let r=records[i],n=prompt("ポケモン名",r.name);if(n===null)return;let a=Number(prompt("アメの個数（1または4）",r.amount));if(!n.trim()||![1,4].includes(a))return alert("アメの個数は1個または4個にしてください。");let d=prompt("日時（例：2026-12-13T13:00）",r.date.slice(0,16));if(d===null)return;records[i]={name:canonicalName(n.trim()),amount:a,date:new Date(d).toISOString()};saveStore();render();};
 window.deleteRecord=i=>{if(confirm("この記録を削除しますか？")){records.splice(i,1);saveStore();render();}};
+function localDayKey(date){const d=new Date(date.getTime()-4*60*60*1000);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function fromDayKey(key){const [y,m,d]=key.split("-").map(Number);return new Date(y,m-1,d,12,0,0,0);}
+function addDays(date,n){const d=new Date(date);d.setDate(d.getDate()+n);return d;}
+function mondayKey(key){const d=fromDayKey(key);d.setDate(d.getDate()-((d.getDay()+6)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function renderChart(){
- const unit=$("period").value, now=new Date(), buckets=[];
+ const unit=$("period").value, today=fromDayKey(localDayKey(new Date())), buckets=[];
  let n=unit==="day"?14:12;
- for(let i=n-1;i>=0;i--){let d=new Date(now);if(unit==="day")d.setDate(d.getDate()-i);if(unit==="week")d.setDate(d.getDate()-7*i);if(unit==="month")d.setMonth(d.getMonth()-i);let key,label;
- if(unit==="day"){key=d.toISOString().slice(0,10);label=(d.getMonth()+1)+"/"+d.getDate();}
- else if(unit==="week"){let start=new Date(d);start.setDate(d.getDate()-((d.getDay()+6)%7));key=start.toISOString().slice(0,10);label=(start.getMonth()+1)+"/"+start.getDate()+"週";}
+ for(let i=n-1;i>=0;i--){let d=unit==="day"?addDays(today,-i):unit==="week"?addDays(today,-7*i):new Date(today.getFullYear(),today.getMonth()-i,15);let key,label;
+ if(unit==="day"){key=localDayKey(d);label=(d.getMonth()+1)+"/"+d.getDate();}
+ else if(unit==="week"){key=mondayKey(localDayKey(d));let x=fromDayKey(key);label=(x.getMonth()+1)+"/"+x.getDate()+"週";}
  else{key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");label=(d.getMonth()+1)+"月";}
  buckets.push({key,label,v:0});}
- records.forEach(r=>{let d=new Date(r.date),key;if(unit==="day")key=d.toISOString().slice(0,10);else if(unit==="week"){d.setDate(d.getDate()-((d.getDay()+6)%7));key=d.toISOString().slice(0,10);}else key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");let b=buckets.find(x=>x.key===key);if(b)b.v+=r.amount;});
+ records.forEach(r=>{let key=localDayKey(new Date(r.date));if(unit==="week")key=mondayKey(key);if(unit==="month")key=key.slice(0,7);let b=buckets.find(x=>x.key===key);if(b)b.v+=r.amount;});
  let max=Math.max(1,...buckets.map(b=>b.v));
  $("chart").innerHTML=buckets.map(b=>`<div class="barrow"><span>${b.label}</span><div class="bar"><span style="width:${100*b.v/max}%"></span></div><b>${b.v}</b></div>`).join("");
 }
-$("save").onclick=()=>{let amount=Number($("amount").value);if(!selected)return alert("ポケモンを選択してください。");if(![1,4].includes(amount))return alert("アメの個数は1個または4個を選択してください。");let d=new Date($("date").value);if(isNaN(d))return alert("日時を入力してください。");records.push({name:selected,amount,date:d.toISOString()});saveStore();$("amount").value=1;render();alert("記録しました！");};
+$("save").onclick=()=>{let amount=Number($("amount").value);if(!selected)return alert("ポケモンを選択してください。");if(![1,4].includes(amount))return alert("アメの個数は1個または4個を選択してください。");let d=new Date($("date").value);if(isNaN(d))return alert("日時を入力してください。");records.push({name:canonicalName(selected),amount,date:d.toISOString()});saveStore();$("amount").value=1;render();alert("記録しました！");};
 $("clearForm").onclick=()=>{selected="";$("amount").value=1;$("selectedLabel").textContent="ポケモンを選択してください。";renderGrid();};
 $("search").oninput=renderGrid;$("filterName").oninput=renderHistory;$("filterDate").onchange=renderHistory;$("period").onchange=renderChart;
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));render();});
 function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 $("exportJson").onclick=()=>download("mew-candy-backup.json",JSON.stringify(records,null,2),"application/json");
 $("exportCsv").onclick=()=>{let esc=s=>'"'+String(s).replaceAll('"','""')+'"';download("mew-candy-records.csv",["ポケモン,アメ個数,獲得日時",...records.map(r=>[esc(r.name),r.amount,esc(fmt(r.date))].join(","))].join("\r\n"),"text/csv;charset=utf-8");};
-$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x)||!x.every(r=>r.name&&[1,4].includes(r.amount)&&r.date))throw 0;if(confirm("現在の記録を置き換えて復元しますか？")){records=x.map(r=>({...r,name:aliases[r.name]||r.name}));saveStore();render();alert("復元しました。");}}catch(_){alert("バックアップファイルを読み込めませんでした。");}e.target.value="";};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x)||!x.every(r=>r.name&&[1,4].includes(r.amount)&&r.date))throw 0;if(confirm("現在の記録を置き換えて復元しますか？")){records=x.map(r=>({...r,name:canonicalName(r.name)}));saveStore();render();alert("復元しました。");}}catch(_){alert("バックアップファイルを読み込めませんでした。");}e.target.value="";};
 $("date").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
 renderGrid();render();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
