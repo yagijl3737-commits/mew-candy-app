@@ -141,7 +141,10 @@ function render(){
  $("total").textContent=records.reduce((s,r)=>s+r.amount,0).toLocaleString();
  $("count").textContent=records.length.toLocaleString();
  $("species").textContent=Object.keys(aggregate()).length;
- $("average").textContent=records.length?(records.reduce((s,r)=>s+r.amount,0)/records.length).toFixed(1):"0";
+ const recordedDays = new Set(records.map(r => localDayKey(new Date(r.date)))).size;
+ $("average").textContent = recordedDays
+  ? (records.length / recordedDays).toFixed(1) + "回"
+  : "0.0回";
  const rank=Object.entries(aggregate()).sort((a,b)=>b[1]-a[1]);
  $("rankingList").innerHTML=rank.length?rank.map(([n,v],i)=>`<div class="barrow"><b>${i+1}. ${n}</b><div class="bar"><span style="width:${100*v/rank[0][1]}%"></span></div><b>${v}</b></div>`).join(""):'<p class="muted">まだ記録がありません。</p>';
  renderHistory();renderChart();
